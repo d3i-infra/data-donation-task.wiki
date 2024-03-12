@@ -2,41 +2,38 @@
 
 This guide covers the installation of Port locally, so you can start creating your own data donation studies!
 
-## Installation Guide Pre-requisites
+## Installation Guide for the Pre-requisites
 
-Before installing Port, make sure you have the following software installed:
+Before you can run Port, you need to install the following software:
 
-- Python: It is a programming language required by Port.
+- Python: It is a programming language required by Port. Make sure it is atleast version 3.10
 - Node.js: It is a JavaScript runtime environment required by Port. Make sure it is at least version 16
-- Poetry: It is a build system for Python packages that Port uses. 
+- [Poetry](https://python-poetry.org/): It is a build system for Python packages that Port uses. 
 
-Note: The method of installing varies depending on your operating system, and is subject to change overtime.
+Below you can find more detailed instructions on how to install the required softweare depending on your operating system. 
+These instructions are just suggestions, always prefer the official instructions that suite your situation best.
 
-### Linux installation
+### Linux
 
-If you are using Linux, you can install Python and Node.js from the official repositories of your distribution. Here are the general steps:
+You can install Python and Node.js from the official repositories of your distribution. Here are the general steps:
 
-1. Open your terminal.
-2. Use your package manager to install Python and Node.js.
-   - For example, on Ubuntu, you can run the following commands:
-     ```
-     sudo apt install python3 nodejs
-     ```
-   - The commands may vary depending on your Linux distribution.
+1. Open your terminal
+2. Use your package manager to install Python and Node.js
+3. Install Poetry using pipx, see the instruction [manual](https://python-poetry.org/docs/)
 
-### Mac OSX installation 
+### Mac OSX 
 
 If you are using a Mac OSX, you can install Python and Node.js using the [HomeBrew](https://brew.sh/) package manager. Follow these steps:
 
-1. Open your terminal.
-2. Install HomeBrew following [instructions](https://brew.sh/)
+1. Open your terminal
+2. Install HomeBrew following [instructions](https://brew.sh/) if you haven't already
 3. Install Python and Node.js by runnning: `brew install python node`
+4. Install Poetry using pipx, see the instruction [manual](https://python-poetry.org/docs/)
 
-### Windows installation 
+### Windows
 
-There are two options for Windows installation:
+For Windows we recommend using Windows Subsystem for Linux (WSL). The instructions for  CONTINUE HERE
 
-**Option 1 (Recommended): Using Windows Subsystem Linux (WSL)**
 - If you are using Windows Subsystem Linux, you can use the package manager of the Linux distribution you are using. Follow the installation instructions specific to your Linux distribution.
 
 **Option 2: Without WSL**
@@ -47,9 +44,7 @@ There are two options for Windows installation:
 
 Please note that while `Port` is not extensively tested on Windows, however, it should work just fine, you may need to perform some additional steps to get it working correctly.
 
-### Poetry installation
 
-To install Poetry, follow the [instructions](https://python-poetry.org/docs/#installing-with-the-official-installer) from Poetry
 
 ## Installation of Port
 
