@@ -4,6 +4,7 @@ This the place to learn about Port. Please have a look at the following articles
 
 * [Introduction to data donation](wiki/Introduction-to-data-donation)
 * [Installation guide](wiki/Installation)
+* [Creating your own data donation task](wiki/Creating-your-own-data-donation-task)
 <!--* [Create your first data donation flow](wiki/Creating-your-own-data-donation-flow)-->
 <!--* [Previous studies that can serve as inspiration for your own study](wiki/Previous-data-donation-studies)-->
 <!--* Yet to be created: How to deploy Port-->
