@@ -351,6 +351,26 @@ If you want to see which up what UI elements are available to you checkout `api/
 Did you notice `yield` instead of return? `yield` makes sure that whenever the code resumes after a page render, it starts where it left off.
 If you render a page you need to use yield instead of return, just like in the example.
 
+### Install Python packages for Port
+
+Port runs in the browser of the participant, it is important to understand that when Python is running in your browser it is not using the Python version you have installed on your system.
+Port is using [Pyodide](https://pyodide.org/en/stable/) this is Python compiled to web assembly that runs in the browser. 
+This means that packages you have available on your system install of Python, won't be available in Port.
+
+If you want to use external packages they should be available for Pyodide, you can check the list of available packages [here](https://pyodide.org/en/stable/usage/packages-in-pyodide.html).
+If you have found a package you want to use you can installed it by adding it to the array in the `loadPackages` function in `src/framework/processing/py_worker.js` as shown below:
+
+```javascript
+// src/framework/processing/py_worker.js
+function loadPackages() {
+  console.log('[ProcessingWorker] loading packages')
+  // The following packages are now installed and usable by Port/Pyodide: micropip, numpy, pandas, and lxml
+  return self.pyodide.loadPackage(['micropip', 'numpy', 'pandas', 'lxml'])
+}
+```
+
+You can now import the packages as you would normally do in Python.
+
 ### Try the donation task from the perspective of the participant
 
 If you want to try out the above example, follow the installation instructions and start the server with `npm run start`.
@@ -368,6 +388,11 @@ In case of errors they will show up in the browser console. You can use `print` 
 
 **Keep the diverse nature of DDPs into account**
 At least check a couple of DDPs to make sure its reflective of the population you are interesed in. Thinks you can check are: data formats (html, json, plain text, csv, etc.), language settings (they somethines lead to json keys being in a different language or file names other than English).
+
+**Keep your code efficient**
+If your code is not efficient the extraction will take longer, which can result in a bad experience for the participant. In practice I have found that in most cases it's not really an issue, and don't have to pay that much attention to efficiency of your code.
+Where efficiency really matters is when you have parse huge html files, beautifulsoup4 is a library that is commonly used to do this, this library is too slow however. As an alternative you can use lxml which is fast enough.
+
 
 **Don't let your code crash**
 You cannot have your script crash, if your Python script crashes the task stops as well. This is not a good experience for your participant.
