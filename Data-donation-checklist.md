@@ -7,16 +7,19 @@ In order to minimize the number of problems you encounter. We developed a list o
 
 
 **Inspect at least 5 DDPs from people in the population you are going to sample from**
+
 Because DDPs will be different for different people, you need to inspect a couple of them (preferably from people from your target population) to learn what those differences are.
 You need to verify that the extraction you have in mind works for all DDPs you might encounter.
 
 
 **Keep in mind that DDP formats can change over time**
+
 DDP formats will change over time. Organization providing you with a DDP are under no obligation to keep the formats the same. They can change on whim, even during data collection. 
 Be mindful of this fact, before going live with a study, request a fresh package of your own and check whether your extraction still works as expected, and in the worst case scenario be ready to change your script during data collection.
 
 
 **Validate the DDPs your participant submit and log the results**
+
 This is crucial to do for several reasons: 
 
 1. If there are multiple versions of a DDP, you need to know which version the participant submitted so you can handle it appropriately. An example is a Youtube DDP: depending on the language setting files in the DDP are named differently. Another example is for Instagram DDPs, keys in json files can be different depending on the language. 
@@ -24,18 +27,21 @@ This is crucial to do for several reasons:
 
 
 **Write your extraction so it matches the DDP request defaults**
+
 Often when requesting a DDP you have a choice, for example you can request html format or json format. Most often the most human readible format is the default, for example html, this is not the easiest format to extract data from. However, it will be worth while to tailor your extraction to the request defaults, because participants will not read your instructions where you tell them to get the DDP in json format instead of html. This goes wrong very often.
 
 Our way of dealing with this is to bite the bullet, and deal with the default DDP formats, this prevents mistakes from the participants and keeps the requests instruction for the participant as easy as possible.
 Another way of dealing with it is to provide feedback to the participant whenever you detected they submitted the DDP in a format you did not anticipate. An example is Youtube watch history, you can request your watch history in html and json format where html is the default, you can instruct participant to change it to json. However, some of your participants will miss this, and the extraction won't work because the json file you anticipated to be there won't be in their DDP.
 
 
-**Don't let your code crash**
+**Don't let the code crash**
+
 A crash causes the data donation task to be stuck. The participant will see an error screen with the stacktrace displayed. You don't want this to happen, carefull programming can prevent your code from crashing. 
 A common cause for crashes is trying to access a key value pair in a dict that does not exist. Or sorting a `pd.DataFrame` column that does not always exist.
 
 
 **Don't make assumptions about the data you are going to be extracted that are not absolutely necessary**
+
 The more assumptions you make the more opportunities your code has to fail. 
 
 * Date parsing: Only parse date when its absolutely required. Date formats can be wildly different between participants, anticipating them all or writing code that can parse all dates you might encounter is less trivial than you might think.
@@ -44,10 +50,12 @@ The more assumptions you make the more opportunities your code has to fail.
 
 
 **The researcher is responsible for providing you with DDPs and should be knowledgeable about the data**
+
 If you are reading this, chances are you are going to create a data donation task with Port. It could be the case that you are just an engineer or person with some coding experience helping the researcher out. Some researchers expect you to be the one to have knowledge about a certain DDP they are interested in. Some researchers think that because you are working with data, you also know what that data is or where you could find certain information in the DDP. This is of course not always the case. Communicate clearly to the researcher that they responsible for the contents of their study, and that they should tell you what to extract. In some cases the researcher might not even use the platform they are interested in, if that is the case instruct them to start using the platform so they can start instructing you on what to extract.
 
 
 **Test a study carefully before you go live**
+
 Have all researchers involved test the study before you go live. A data donation study has more points of failure, compared to traditional survey research, therefore its crucial that every researcher that is involved will test the complete data donation flow and shares their findings with you.
 
 
