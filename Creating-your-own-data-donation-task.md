@@ -1,21 +1,21 @@
 # Creating your own donation task
 
-The donation task is Port, and is at the core of a data donation study. 
+The donation task is at the core of a data donation study. 
 It is the step where the participant is actually going to donate their data.
 
 The data donation task goes as follows:
 
-1. The participant goes to your Port app in a browser
+1. The participant goes to your data donation task app in a browser
 2. The participant is prompted to submit their data download package (DDP)
 3. A Python script you wrote, extracts the data you need for your research
 4. That data gets presented to the participant on screen
 5. The participants decides to donate and you receive the data 
 
-## Using Port in a data donation study
+## Using the data donation task in a data donation study
 
-Port needs to be used in together with Next. Next is the backend for Port. With Next you can configure a data donation study: i.e. configure: 
+The data donation task needs to be used in together with Next. Next is the backend for the data donation task. With Next you can configure a data donation study: i.e. configure: 
 
-* Your data donation task (Port)
+* Your data donation task
 * An information page
 * An informed consent page
 * A privacy policy
@@ -23,24 +23,24 @@ Port needs to be used in together with Next. Next is the backend for Port. With 
 * Configure where the data should go
 * and more
 
-You can find more information on how to deploy a study in this wiki article  (TBD SECTION NOT WRITTEN YET)
+You can find more information on how to deploy a study in the wiki
 
 
-## How does Port work?
+## How does the data donation task work?
 
-**The idea behind Port**
-Port is in essence a toolkit with which you can build your own data donation task.
-Port is designed as a toolkit because researchers need to tailor the data donation task to their own interests; they interested in different DDPs and are interested in different data within those DDPs.
+**The idea behind the data donation task**
+The data donation task repository is in essence a toolkit with which you can build your own custom data donation task.
+It is designed as a toolkit because researchers need to tailor the data donation task to their own interests; they interested in different DDPs and are interested in different data within those DDPs.
 
 This toolkit approach has several benefits:
 
 1. It allows for a bespoke experience for the participant
-2. You can extract (and possibly aggregate) the data you need for you study, which we think is important in order to preserve the privacy of the participant and is often a requirement from your data steward/ethical review board
+2. You can only extract (and possibly aggregate) the data you need for you study, which we think is important in order to preserve the privacy of the participant and is often a requirement from your data steward/ethical review board
 
-These benefits come at the cost of added complexity compared to a one size fits all approach that extracts most or all data from the participant. Consider the following: the easiest way to go about data donation is to have participant email you their data packages, as you can imagine that is wrong in all sorts of ways, therefore Port was created.
+These benefits come at the cost of added complexity compared to a one size fits all approach that extracts most or all data from the participant.
 
-**The design of Port**
-Port contains reusable components (such as: a screen that prompts the participant to submit their DDP and a screen with tables that the participants need to review prior to donation) that you can use and combine in creative ways to make your own study.
+**The design of the data donation task**
+The data donation task contains reusable components (such as: a screen that prompts the participant to submit their DDP and a screen with tables that the participants need to review prior to donation) that you can use and combine in creative ways to make your own study.
 These components are combined in a Python script that is created by the researcher. 
 
 On a high level the script works as follows:
@@ -49,15 +49,15 @@ On a high level the script works as follows:
 2. Whenever the participant is done interacting with the UI component, the result of that interaction is returned to the script
 3. The script handles the return result en determine the next UI component that the participant needs to see or interact with, go back to step 1 until the end of the donation task
 
-**The architecture of Port**
-Port is a web application (build with [React](https://react.dev/) and [Pyodide](https://pyodide.org/en/stable/)) that completely runs in the browser of the participant. 
+**The architecture of the data donation task**
+The data donation task is a web application (build with [React](https://react.dev/) and [Pyodide](https://pyodide.org/en/stable/)) that completely runs in the browser of the participant. 
 The Python script and the UI components will run completely in the browser of the participant.
 Data is only sent to the server upon the participant clicking a consent button.
 
 
 ## Start writing your first data donation task script
 
-After you have forked or cloned and installed [Port](https://github.com/d3i-infra/feldspar) (see [instruction](https://github.com/d3i-infra/feldspar/wiki/Installation)) you can start creating your own donation task. 
+After you have forked or cloned and installed this repository (see [instruction](https://github.com/d3i-infra/feldspar/wiki/Installation)) you can start creating your own donation task. 
 
 You can create your own study by changing and/or adapting the code in the following directory `port/src/framework/processing/py/port/`
 This directory contains the following files:
@@ -339,7 +339,7 @@ def exit_port(code, info):
 </details>
 
 
-### Start writing your own `script.py` using the Port api
+### Start writing your own `script.py` using the api
 
 Now that you have seen a full example, you can start to try and create your own data donation task. With the elements from the example you can already build some pretty intricate data donation tasks.
 Start creating your own by `script.py` by adapting this example to your own needs, for example, instead of file names you could extract data you would actually like to extract yourself.
@@ -351,11 +351,11 @@ If you want to see which up what UI elements are available to you checkout `api/
 Did you notice `yield` instead of return? `yield` makes sure that whenever the code resumes after a page render, it starts where it left off.
 If you render a page you need to use yield instead of return, just like in the example.
 
-### Install Python packages for Port
+### Install Python packages
 
-Port runs in the browser of the participant, it is important to understand that when Python is running in your browser it is not using the Python version you have installed on your system.
-Port is using [Pyodide](https://pyodide.org/en/stable/) this is Python compiled to web assembly that runs in the browser. 
-This means that packages you have available on your system install of Python, won't be available in Port.
+The data donation task runs in the browser of the participant, it is important to understand that when Python is running in your browser it is not using the Python version you have installed on your system.
+The data donation task is using [Pyodide](https://pyodide.org/en/stable/) this is Python compiled to web assembly that runs in the browser. 
+This means that packages you have available on your system install of Python, won't be available in the browser.
 
 If you want to use external packages they should be available for Pyodide, you can check the list of available packages [here](https://pyodide.org/en/stable/usage/packages-in-pyodide.html).
 If you have found a package you want to use you can installed it by adding it to the array in the `loadPackages` function in `src/framework/processing/py_worker.js` as shown below:
@@ -364,7 +364,7 @@ If you have found a package you want to use you can installed it by adding it to
 // src/framework/processing/py_worker.js
 function loadPackages() {
   console.log('[ProcessingWorker] loading packages')
-  // The following packages are now installed and usable by Port/Pyodide: micropip, numpy, pandas, and lxml
+  // These packages are now installed and usable: micropip, numpy, pandas, and lxml
   return self.pyodide.loadPackage(['micropip', 'numpy', 'pandas', 'lxml'])
 }
 ```
@@ -400,14 +400,14 @@ For example in the code you do the following: `value_i_want_to_extract = extract
 
 **Data donation checklist**
 Creating a good data donation task can be hard due to the variety of DDPs you will encounted. 
-Check out the wiki article: data donation checklist (TBN TO BE WRITTEN) for recommendations
+Check out the following [wiki article](https://github.com/d3i-infra/data-donation-task/wiki/Data-donation-checklist)
 
 
-## Limits of Port
+## Limits of the data donation task
 
-Currently Port has the following limitations:
+Currently the data donation task has the following limitations:
 
-* Port is just a frontend, you need to package this together with Next to deploy it. If you want to use it with your own backend you have to make Port work with it yourself. A tutorial might be created.
-* Port is running in the browser of the participant that brings in limitations, such as constraints on the files participant can submit. The limits are around 2GiB thats what Pyodide can handle. But less is better. So keep that in mind whenever you, for example, want to collect data from YouTube: your participants should exclude their own personal videos from their DDP (including these would result in a huge number of separate DDPs of around 2GiB).
-* Port currently works with text data, nothing keeps us from using other formats in the future (but the constraints on file sizes are still there)
-* Port should run fine on mobile, however its not optimized for it yet, you might need to do some tweaking yourself
+* The data donation task is a frontend, you need to package this together with Next to deploy it. If you want to use it with your own backend you have to make the data donation task compatible with it yourself. A tutorial on how to do this might be added in the future.
+* The data donation task is running in the browser of the participant that brings in limitations, such as constraints on the files participant can submit. The limits are around 2GiB thats what Pyodide can handle. But less is better. So keep that in mind whenever you, for example, want to collect data from YouTube: your participants should exclude their own personal videos from their DDP (including these would result in a huge number of separate DDPs of around 2GiB).
+* The data donation currently works with text data, nothing keeps us from using other formats in the future (but the constraints on file sizes are still there)
+* The data donation task should run fine on mobile, however its not optimized for it, you might need to do some tweaking to the UI yourself
