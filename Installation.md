@@ -66,13 +66,13 @@ If you have the Pre-requisites installed the installation of the data donation t
 1. Clone the repository:
 
 ```
-git clone https://github.com/d3i-infra/feldspar.git
+git clone https://github.com/d3i-infra/data-donation-task.git
 ```
 
 2. Install the dependencies by running the following commands:
 
 ```
-cd ./feldspar
+cd ./data-donation-task
 npm install
 ```
 
