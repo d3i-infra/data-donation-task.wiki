@@ -41,6 +41,17 @@ Next is a free and open source tool and you could host it yourself. You can find
 * Self service community Next: If you want to provide Next as a service to your organization.
 
 
+### Add data donation task to your data donation study on Next
+
+After you have created your data donation task with this repository, you can use this task directly in Next. You can do this as follows:
+
+1. In the data donation task run the command `npm run release`, this creates a zip file named `release.zip`
+2. In Next when configuring your data donation study, go to work flow and create a new item task list item called data donation task
+3. In the newly created task list item select the `release.zip` you have just created
+
+Your data donation task list item is configured!
+
+
 ## Use the data donation task without Next
 
-The data donation task can be adapted so it works with your own bespoke backend. A tutorial on how to do this is might be added in the future.
+The data donation task can be adapted so it works with your own bespoke back end. A tutorial on how to do this is might be added in the future.
