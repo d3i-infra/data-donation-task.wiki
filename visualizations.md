@@ -1,4 +1,8 @@
-# Adding visualizations in the consent form screen
+# Adding data visualizations
+
+You can add data visualizations to the consent form page, that will be shown below a data table. These visualizations will dynamically aggregate and visualize the data, responding to search queries and deleted items.
+
+Good visualizations can help participants to see and explore what data they are about to donate, and thereby support informed consent. Furthermore, it can make the data donation process more educational and enjoyable.
 
 ## Adding visualizations to tables
 
