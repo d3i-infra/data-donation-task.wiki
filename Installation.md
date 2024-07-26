@@ -59,6 +59,10 @@ In theory these steps should cause no problems but in reality you have a couple 
 * If you see error messages related to Windows in the terminal (something with cmd.exe for example), you know that Ubuntu is trying to open a program on Windows. This will never work. This is happening because Windows manipulates the PATH variable on Ubuntu that contains information about where the programs Ubuntu can open are. Example: you want to check which version of node you have `node -v` and you get an error with cmd.exe in the error message. Solutions: uninstall the windows version of the Node.js or manipulate the PATH variable so it does not try to open the Windows version of Nodejs. How to do that is outside the scope of this manual.
 * To run port you need version Nodejs version 18 this version is not in the official Ubuntu 22.04 repositories. See for example this [guide](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-22-04) on how to get nodejs version 18. If you run into errors you are expected to search for them and to solve them
 
+#### Don't want to use WSL?
+
+That's completely fine too, you can change the commands in `package.json` so they work on Windows instead.
+
 ## Installation of the data donation task
 
 If you have the Pre-requisites installed the installation of the data donation task should be straightforward.
